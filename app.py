@@ -39,7 +39,7 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
 client = genai.Client(api_key=GEMINI_API_KEY)
 
-MODEL_NAME = "gemini-2.5-flash"
+MODEL_NAME = "gemini-3.6-flash"
 
 
 # =====================================================================
@@ -204,7 +204,6 @@ output that phrase plus the normalized code.
 
             config=types.GenerateContentConfig(
                 system_instruction=routing_instruction,
-                temperature=0.1,
                 max_output_tokens=512
             )
         )
@@ -246,7 +245,6 @@ Do not mention specific courses yet.
 
                 config=types.GenerateContentConfig(
                     system_instruction=greeting_instruction,
-                    temperature=0.7,
                     max_output_tokens=256
                 )
             )
@@ -313,7 +311,6 @@ CONTEXT:
 
             config=types.GenerateContentConfig(
                 system_instruction=final_instruction,
-                temperature=0.3,
                 max_output_tokens=2048
             )
         )
